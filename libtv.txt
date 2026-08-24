@@ -1,0 +1,72 @@
+config firewall address
+    edit "libtv-main"
+        set type fqdn
+        set fqdn "liblib.tv"
+    next
+    edit "libtv-domain"
+        set type fqdn
+        set fqdn "*.liblib.tv"
+    next
+    edit "libtv-res"
+        set type fqdn
+        set fqdn "libtv-res.liblib.art"
+    next
+    edit "liblib-static"
+        set type fqdn
+        set fqdn "liblibai-web-static.liblib.cloud"
+    next
+    edit "liblib-online"
+        set type fqdn
+        set fqdn "liblibai-online.liblib.cloud"
+    next
+    edit "libtv-online"
+        set type fqdn
+        set fqdn "liblibai-online.liblib.cloud"
+    next
+    edit "libtv-web-static"
+        set type fqdn
+        set fqdn "liblibai-web-static.liblib.cloud"
+    next
+    edit "libtv-res"
+        set type fqdn
+        set fqdn "libtv-res.liblib.art"
+    next
+    edit "libtv-qiyukf"
+        set type fqdn
+        set fqdn "libtvgw.qiyukf.net"
+    next
+    edit "qiyukf"
+        set type fqdn
+        set fqdn "qiyukf.com"
+    next
+    edit "qiyukf-sdk"
+        set type fqdn
+        set fqdn "sdk.rum.aliyuncs.com"
+    next
+    edit "howxm"
+        set type fqdn
+        set fqdn "static.howxm.com"
+    next
+    edit "qlogo"
+        set type fqdn
+        set fqdn "thirdwx.qlogo.cn"
+    next
+    edit "google-tagmanager"
+        set type fqdn
+        set fqdn "www.googletagmanager.com"
+    next
+    edit "qiyukf-ysf"
+        set type fqdn
+        set fqdn "ysf.qiyukf.net"
+    next
+end
+config firewall addrgrp
+    edit "libtv"
+        set member "libtv-main" "libtv-domain" "libtv-res" "liblib-static" "liblib-online"
+    next
+end
+config firewall addrgrp
+    edit "libtv"
+        append member "libtv-online" "libtv-web-static" "libtv-res" "libtv-qiyukf" "qiyukf" "qiyukf-sdk" "howxm" "qlogo" "google-tagmanager" "qiyukf-ysf"
+    next
+end
